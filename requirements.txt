@@ -1,0 +1,9 @@
+numpy<2.3
+mujoco>=3.2
+gymnasium[mujoco]>=1.0
+stable-baselines3[extra]>=2.4
+opencv-python>=4.10
+matplotlib
+tensorboard
+tqdm
+rich

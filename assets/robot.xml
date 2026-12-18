@@ -1,0 +1,48 @@
+<mujoco model="my_robot">
+  <compiler angle="radian" meshdir="assets"/>
+
+  <worldbody>
+    <geom size="0.2 0.2 0.05" pos="0 0 0.05" type="box"/>
+    <body name="shoulder_link" pos="0 0 0.1">
+      <joint name="joint 1" range="-3.14 3.14" actuatorfrcrange="-1000 1000"/>
+      <geom size="0.1 0.1 0.25" pos="0 0 0.25" type="box" rgba="0 0 0.5 1"/>
+      <body name="arm_link" pos="0 0 0.5">
+        <joint name="joint 2" range="0 2.5" actuatorfrcrange="-1000 1000" axis="0 1 0"/>
+        <geom size="0.05 0.05 0.3" pos="0 0 0.3" type="box"/>
+        <body name="elbow_link" pos="0 0 0.6">
+          <joint name="joint 3" range="0 2.5" actuatorfrcrange="-1000 1000" axis="0 1 0"/>
+          <geom size="0.05 0.05 0.05" pos="0 0 0.05" type="box" rgba="0 0 0.5 1"/>
+          <body name="forearm_link" pos="0 0 0.1">
+            <joint name="joint 4" range="-3.14 3.14" actuatorfrcrange="-1000 1000"/>
+            <geom size="0.05 0.05 0.25" pos="0 0 0.25" type="box"/>
+            <body name="wrist_link" pos="0 0 0.5">
+              <joint name="joint 5" range="-1.57 1.57" actuatorfrcrange="-1000 1000" axis="0 1 0"/>
+              <geom size="0.05 0.05 0.025" pos="0 0 0.025" type="box" rgba="0 0 0.5 1"/>
+              <body name="hand_link" pos="0 0 0.05">
+                <joint name="joint 6" actuatorfrcrange="-1000 1000"/>
+                <geom size="0.05 0.05 0.01" pos="0 0 0.01" type="box"/>
+                <frame pos="0 0 0.02">
+                  <frame pos="0 0 0.02">
+                    <geom size="0.1 0.03 0.01" pos="0 0 0.01" type="box" rgba="0 0.4 0 1"/>
+                    <body name="gripper_left_finger_link" pos="-0.07 0 0.02">
+                      <joint name="gripper_left_finger_joint" type="slide" range="0 0.05" actuatorfrcrange="-1000 1000" axis="1 0 0"/>
+                      <geom size="0.01 0.03 0.04" pos="0 0 0.04" type="box" rgba="0 0.6 0 1"/>
+                    </body>
+                    <body name="gripper_right_finger_link" pos="0.07 0 0.02">
+                      <joint name="gripper_right_finger_joint" type="slide" range="-0.05 0" actuatorfrcrange="-1000 1000" axis="1 0 0"/>
+                      <geom size="0.01 0.03 0.04" pos="0 0 0.04" type="box" rgba="0 0.6 0 1"/>
+                    </body>
+                  </frame>
+                </frame>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint joint1="gripper_right_finger_joint" joint2="gripper_left_finger_joint" polycoef="0 -1 0 0 0"/>
+  </equality>
+</mujoco>
