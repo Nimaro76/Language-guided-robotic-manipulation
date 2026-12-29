@@ -1,0 +1,9 @@
+# IDE settings
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Camera output written by arm_integration.py
+frames/

@@ -35,7 +35,7 @@
     <body name="cube" pos="0.7 0 0.45">
       <freejoint name="cube_joint"/>
       <geom name="cube_geom" type="box" size="0.05 0.05 0.05" rgba="1 0 0 1" mass="0.1"/>
-      <site name="check_4" pos="0 0 0.05" size="0.01" rgba="0 1 0 1" group="4"/>
+      <site name="check_4" pos="0 0 0" size="0.01" rgba="0 1 0 1" group="4"/>
 
     </body>
 
@@ -52,9 +52,14 @@
     <position name="act5" joint="joint 5" kp="200" dampratio="1" ctrlrange="-1.57 1.57"/>
     <position name="act6" joint="joint 6" kp="100" dampratio="1" ctrlrange="-3.14 3.14"/>
 
-    <!-- gripper: ctrl = left finger position (m), 0 to 0.05 -->
-    <position name="grip" joint="gripper_left_finger_joint" kp="100" dampratio="1" ctrlrange="0 0.05"/>
+    <!-- gripper: ctrl = left finger position (m), 0 = open, 0.05 = closed -->
+    <position name="grip" joint="gripper_left_finger_joint" kp="1000" dampratio="1" ctrlrange="0 0.05"/>
   </actuator>
+
+  <contact>
+    <!-- shoulder sits on the base box: ignore that contact -->
+    <exclude body1="world" body2="shoulder_link"/>
+  </contact>
 
   <equality>
     <!-- right finger mirrors left: q_right = -q_left -->
